@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "peek-future/trade.schema.json",
+  "title": "Peek Future - ringkasan trade yang sudah ditutup",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "seq",
+    "type",
+    "trade_id",
+    "rule_version",
+    "entry_date",
+    "exit_date",
+    "holding_days",
+    "entry_mode",
+    "entry_price",
+    "tp_price",
+    "exit_price",
+    "exit_reason",
+    "size_fraction",
+    "return_pct",
+    "recorded_at",
+    "prev_hash",
+    "hash"
+  ],
+  "properties": {
+    "schema": {
+      "const": "pf.trade.v1"
+    },
+    "type": {
+      "const": "trade"
+    },
+    "trade_id": {
+      "type": "string",
+      "pattern": "^T[0-9]{4}$"
+    },
+    "rule_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "entry_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "exit_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "holding_days": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "entry_mode": {
+      "enum": [
+        "MARKET",
+        "LIMIT"
+      ]
+    },
+    "entry_price": {
+      "type": "number"
+    },
+    "tp_price": {
+      "type": "number"
+    },
+    "exit_price": {
+      "type": "number"
+    },
+    "exit_reason": {
+      "enum": [
+        "TAKE_PROFIT",
+        "STOP_B",
+        "REM",
+        "SCHEDULE"
+      ]
+    },
+    "size_fraction": {
+      "enum": [
+        0.5,
+        1.0
+      ]
+    },
+    "return_pct": {
+      "type": "number",
+      "description": "Hasil bersih setelah biaya, persen terhadap modal trade"
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "prev_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}

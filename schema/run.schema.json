@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "peek-future/run.schema.json",
+  "title": "Peek Future - daily run (status publik, angka di-commit)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "seq",
+    "type",
+    "run_date",
+    "engine_version",
+    "data_through",
+    "state",
+    "event",
+    "tp_set",
+    "commit",
+    "recorded_at",
+    "prev_hash",
+    "hash"
+  ],
+  "properties": {
+    "schema": {
+      "const": "pf.run.v1"
+    },
+    "type": {
+      "const": "run"
+    },
+    "run_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "engine_version": {
+      "type": "string"
+    },
+    "data_through": {
+      "type": "string",
+      "format": "date",
+      "description": "Candle harian final terakhir yang dipakai"
+    },
+    "state": {
+      "enum": [
+        "IDLE",
+        "WATCHING",
+        "HOLDING",
+        "COOLDOWN"
+      ]
+    },
+    "event": {
+      "enum": [
+        "NONE",
+        "CANDIDATE",
+        "ENTRY",
+        "HOLD",
+        "EXIT"
+      ]
+    },
+    "trade_id": {
+      "type": "string",
+      "pattern": "^T[0-9]{4}$"
+    },
+    "tp_set": {
+      "type": "boolean",
+      "description": "true kalau order ambil untung sedang terpasang"
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "SHA-256(salt + canon(detail)); detail berisi angka hari itu dan dibuka saat trade ditutup"
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "prev_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "peek-future/reveal.schema.json",
+  "title": "Peek Future - pembukaan angka sebuah run",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "seq",
+    "type",
+    "run_seq",
+    "salt",
+    "detail",
+    "recorded_at",
+    "prev_hash",
+    "hash"
+  ],
+  "properties": {
+    "schema": {
+      "const": "pf.reveal.v1"
+    },
+    "type": {
+      "const": "reveal"
+    },
+    "run_seq": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "salt": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "detail": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "run_date"
+      ],
+      "properties": {
+        "run_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "entry_mode": {
+          "enum": [
+            "MARKET",
+            "LIMIT"
+          ]
+        },
+        "order_price": {
+          "type": "number"
+        },
+        "entry_price": {
+          "type": "number"
+        },
+        "tp_price": {
+          "type": "number"
+        },
+        "exit_price": {
+          "type": "number"
+        },
+        "exit_reason": {
+          "enum": [
+            "TAKE_PROFIT",
+            "STOP_B",
+            "REM",
+            "SCHEDULE"
+          ]
+        }
+      }
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "prev_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}
